@@ -1,0 +1,5 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <rect width="32" height="32" rx="8" fill="#121212"/>
+  <text x="5" y="24" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="22" fill="#FFFFFF">K</text>
+  <circle cx="24" cy="22" r="3.5" fill="#5E17EB"/>
+</svg>
