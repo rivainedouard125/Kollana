@@ -424,7 +424,7 @@ function App() {
         </div>
       </section>
       {/* Case Studies Section */}
-      <section id="realisations" className="section bg-dark text-white overflow-hidden" style={{ position: 'relative', background: '#0a0a0a' }}>
+      <section id="realisations" className="section section-dark bg-dark text-white overflow-hidden" style={{ position: 'relative', background: '#0a0a0a' }}>
         <div className="container">
           <motion.div 
             className="section-title"
