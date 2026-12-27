@@ -172,6 +172,15 @@ section:nth-of-type(even) .section-title h2 {
   margin: 0 auto;
 }
 
+.hero-kicker {
+  font-size: 0.85rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem !important;
+  font-weight: 500;
+}
+
 .hero h1 {
   margin-bottom: 1.5rem;
   background: linear-gradient(90deg, #121212, #5E17EB, #121212);
@@ -834,6 +843,53 @@ section:nth-of-type(even) .section-title h2 {
   color: var(--text-secondary);
 }
 
+.contact-email-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.contact-email {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.contact-email:hover {
+  color: #5E17EB;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-email-btn:hover {
+  border-color: rgba(94, 23, 235, 0.35);
+  color: #5E17EB;
+}
+
+.form-hint {
+  font-size: 0.9rem !important;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
 .contact-form {
   margin-top: 3rem;
   background: #ffffff;
@@ -950,17 +1006,66 @@ select.form-input {
   color: var(--text-secondary);
 }
 
+.footer-legal {
+  max-width: 640px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.footer-legal a,
+.footer-bottom a,
+.legal-section a {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.footer-legal a:hover,
+.footer-bottom a:hover,
+.legal-section a:hover {
+  color: #5E17EB;
+}
+
 .footer-bottom {
   color: var(--text-secondary);
   font-size: 0.875rem;
 }
 
+.legal-section {
+  padding: 3.5rem 0 1rem;
+  text-align: center;
+}
+
+.legal-section h2 {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.03em;
+}
+
+.legal-section p {
+  max-width: 720px;
+  margin: 0 auto 0.65rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
 /* ========== Case Study Spotlight ========== */
+.case-study-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
 .case-study-spotlight {
   padding: 4rem;
   border-radius: var(--radius-lg);
   max-width: 1000px;
   margin: 0 auto;
+  width: 100%;
+}
+
+.case-study-spotlight:hover {
+  transform: none;
 }
 
 .case-badge {
@@ -979,8 +1084,28 @@ select.form-input {
 
 .case-content h3 {
   font-size: 2.25rem;
-  margin-bottom: 3rem;
+  margin-bottom: 0.75rem;
   color: white !important;
+}
+
+.case-sector {
+  color: #9ca3af !important;
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 2rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.case-link:hover {
+  color: #A855F7;
 }
 
 .case-details {
@@ -1022,7 +1147,11 @@ select.form-input {
   
   .case-content h3 {
     font-size: 1.75rem;
-    margin-bottom: 2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .case-sector {
+    margin-bottom: 1.75rem;
   }
 }
 
@@ -1037,7 +1166,8 @@ select.form-input {
   .contact-form { padding: 2rem 1.5rem; }
   .bento-item.large { grid-column: span 1; }
   .hero h1 { font-size: 2.5rem; }
-  .hero-btns { flex-direction: column; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .container { padding: 0 1.25rem; }
   .modal-content { max-height: 90vh; overflow-y: auto; }
   .modal-header, .modal-body { padding: 2rem 1.5rem; }
   .modal-actions-wrapper {

@@ -1,8 +1,10 @@
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Code2, LineChart, Megaphone, Cuboid, Database, X, ArrowRight, Rocket, Blocks, CheckCircle2, Target, TrendingUp } from 'lucide-react';
+import { Bot, Code2, Megaphone, Database, X, ArrowRight, Rocket, Blocks, CheckCircle2, Target, TrendingUp, Copy, Check, ExternalLink } from 'lucide-react';
 import { SiN8N, SiReact, SiNextdotjs, SiBlender, SiFigma, SiOpenai, SiSupabase, SiGithub, SiVercel, SiDocker, SiOllama } from 'react-icons/si';
 import './App.css';
+
+const CONTACT_EMAIL = 'contact@kollana.fr';
 
 // A simple component for the hover spotlight effect on cards
 const BentoCard = ({ service, onClick, variants, index }) => {
@@ -66,25 +68,61 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [selectedService, setSelectedService] = useState(null);
   const [openFaq, setOpenFaq] = useState(null);
+  const [emailCopied, setEmailCopied] = useState(false);
 
   const faqs = [
     {
       q: "Je n'ai pas de connaissances techniques, est-ce un frein ?",
-      a: "Absolument pas. Notre force est de masquer la complexité technique experte derrière des interfaces simples. Nous concevons tout sur-mesure pour que l'outil final s'adapte à vous, et non l'inverse."
+      a: "Non. Kollana est un studio indépendant : vous échangez directement avec la personne qui conçoit l'outil. L'objectif est de vous livrer quelque chose de simple à utiliser au quotidien, sans jargon."
     },
     {
       q: "Quels sont les délais de livraison en général ?",
-      a: "Si la mise en place d'une automatisation précise peut être en production en moins de 72h, le développement entier d'une plateforme web prendra entre 3 et 6 semaines. Nous cadrons toujours un planning strict avec vous dès le départ."
+      a: "Une automatisation ciblée peut être mise en place en quelques jours. Un site vitrine prend en général deux à quatre semaines. Le planning est cadré dès le premier échange, selon votre activité."
     },
     {
-      q: "Une TPE/PME traditionnelle a-t-elle besoin d'automations ?",
-      a: "Contrairement aux préjugés, oui ! Supprimer la recopie de formulaires, les relances manuelles ou la facturation répétitive libère souvent l'équivalent de dizaines d'heures par mois, pour un coût d'investissement très faible."
+      q: "Une TPE, un restaurant ou un commerce a-t-il vraiment besoin d'automatisations ?",
+      a: "Oui, dès que des tâches reviennent chaque jour : recopier un bon de livraison, mettre à jour un stock, relancer un client. L'idée est de retirer ces gestes répétitifs, pas d'ajouter un outil de plus."
+    },
+    {
+      q: "Intervenez-vous seulement à Aix-en-Provence ?",
+      a: "Kollana est basé à Aix-en-Provence et accompagne les commerces du Pays d'Aix. Les projets peuvent aussi se faire à distance, partout en France, avec le même suivi direct."
     },
     {
       q: "Assurez-vous un suivi après la livraison ?",
-      a: "Oui, nous ne nous contentons pas de 'livrer et disparaître'. Chaque solution bénéficie d'une période de garantie technique de fonctionnement et nous proposons des forfaits d'accompagnement pour vous aider sur la durée."
+      a: "Oui. Chaque livraison comprend une période de garantie de fonctionnement. Ensuite, un accompagnement reste possible si vous voulez faire évoluer le site, les données ou les automatisations."
     }
   ];
+
+  const caseStudies = [
+    {
+      badge: 'Réalisation : La Cantina',
+      title: 'Automatisation de l\'inventaire par IA',
+      sector: 'Restaurant & Bar',
+      situation: 'Suivi manuel des stocks chronophage à chaque livraison et après chaque service, avec risques d\'erreurs de saisie dans Excel.',
+      solution: 'Workflow n8n + IA analysant une simple photo du bon de livraison pour mettre à jour automatiquement le fichier Excel d\'inventaire, couplé à la caisse pour déduire en temps réel chaque commande vendue.',
+      result: 'Zéro saisie manuelle, un inventaire toujours à jour automatiquement après chaque livraison et chaque commande.',
+    },
+    {
+      badge: 'Réalisation : Pixie Phone',
+      title: 'Création de site vitrine sur mesure',
+      sector: 'Atelier de réparation téléphones & informatique',
+      situation: 'Besoin d\'un site web clair et professionnel pour présenter les services de réparation (téléphones, tablettes, ordinateurs, remplacement d\'écrans) et attirer les clients locaux.',
+      solution: 'Conception et développement d\'un site vitrine rapide, moderne et responsive mettant en avant les prestations de réparation et facilitant la prise de contact.',
+      result: 'Une vitrine en ligne professionnelle pour convertir les recherches locales en visites en boutique.',
+      // Optional live URL — add the domain here once Pixie Phone is reconnected.
+      url: undefined,
+    },
+  ];
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -108,82 +146,56 @@ function App() {
 
   const services = [
     {
-      title: 'Automations Logicielles',
-      description: 'Gagnez du temps en automatisant vos tâches répétitives. Nous connectons vos outils pour créer des flux de travail fluides.',
-      details: "Nous concevons des scripts sur-mesure pour relier tous vos outils (CRM, facturation, messageries). En éliminant le travail manuel et la double saisie, nous vous faisons gagner des heures précieuses chaque semaine.",
-      useCases: ["Agences immobilières", "E-commerçants", "Ressources Humaines"],
+      title: 'Automatisations IA & n8n',
+      description: 'Des workflows sur mesure pour relier vos outils, lire un document ou mettre à jour un fichier sans ressaisie.',
+      details: "Kollana conçoit des automatisations n8n et IA adaptées à votre quotidien : inventaire, commandes, relances, documents. L'outil s'appuie sur ce que vous utilisez déjà — caisse, Excel, e-mail — pour que le travail se fasse sans double saisie.",
+      useCases: ["Restaurants & bars", "Commerces", "TPE / PME"],
       results: [
-        "Jusqu'à -70% de temps passé sur l'administratif",
-        "Éradication des erreurs de saisie manuelle"
+        "Moins de tâches répétitives après chaque livraison ou chaque vente",
+        "Des données à jour, sans recopie manuelle"
       ],
-      priceRange: "Dès 600€",
+      priceRange: "Sur devis",
       icon: <Bot size={32} strokeWidth={1.5} />,
       large: true,
     },
     {
-      title: 'Développement Web',
-      description: 'Des sites vitrines aux applications complexes, nous concevons des expériences sur-mesure, performantes et esthétiques.',
-      details: "Nous développons des plateformes web modernes (React, Next.js) taillées pour vos besoins. Notre priorité est de créer des architectures rapides, sécurisées, et optimisées aussi bien pour vos utilisateurs que pour les moteurs de recherche.",
-      useCases: ["Start-ups (SaaS)", "Artisans & Indépendants", "PME & ETI"],
+      title: 'Développement de sites web',
+      description: 'Des sites vitrines rapides, modernes et clairs, pensés pour présenter votre activité et faciliter le contact.',
+      details: "Conception et développement de sites vitrines sur mesure, rapides et lisibles sur mobile. Le site présente vos services, rassure les clients locaux et rend la prise de contact immédiate.",
+      useCases: ["Artisans & ateliers", "Restaurants", "Commerces de proximité"],
       results: [
-        "Hausse concrète du trafic organique (bonnes pratiques SEO appliquées)",
-        "Image de marque ultra-professionnelle et premium"
+        "Une présence en ligne professionnelle, alignée avec votre activité",
+        "Un parcours simple pour appeler, écrire ou venir en boutique"
       ],
-      priceRange: "Dès 1 200€",
+      priceRange: "Sur devis",
       icon: <Code2 size={32} strokeWidth={1.5} />,
       large: false,
     },
     {
-      title: 'Intégration IA',
-      description: 'Propulsez votre entreprise avec des solutions basées sur l\'intelligence artificielle pour démultiplier votre efficacité.',
-      details: "Incorporez l'Intelligence Artificielle à vos opérations. Nous déployons des agents conversationnels, connectons des modèles d'analyse à vos données d'entreprise et automatisons la génération de rapports pour accélérer drastiquement vos flux.",
-      useCases: ["Cabinets juridiques", "Boutiques en ligne", "Service Client 24/7"],
+      title: 'Organisation & gestion de données',
+      description: 'Structurer stocks, fichiers et suivis pour retrouver l\'information utile, au bon moment.',
+      details: "Mise en ordre des fichiers, tableaux et suivis dispersés. Kollana organise vos données pour que l'équipe sache où chercher, quoi mettre à jour, et comment s'appuyer sur des informations fiables.",
+      useCases: ["Inventaires", "Suivi clients", "Tableaux de bord simples"],
       results: [
-        "Réponses immédiates et personnalisées pour vos clients",
-        "Structuration et synthèse de données complexes en quelques secondes"
+        "Des fichiers plus clairs, moins de versions contradictoires",
+        "Un suivi quotidien plus lisible pour décider vite"
       ],
-      priceRange: "Sur devis (Dès 1 500€)",
-      icon: <LineChart size={32} strokeWidth={1.5} />,
-      large: false,
-    },
-    {
-      title: 'Marketing Digital',
-      description: 'Des stratégies d\'acquisition ciblées pour augmenter votre visibilité et convertir vos prospects en clients.',
-      details: "Notre approche combine créativité publicitaire et ingénierie technique. En mettant en place des tunnels de conversion automatisés associant SEO, scraping et Analytics pointus, nous maximisons le retour sur investissement de vos campagnes.",
-      useCases: ["Consultants B2B", "Éditeurs de Logiciels", "Agences de Services"],
-      results: [
-        "Baisse drastique du Coût d'Acquisition Client (CAC)",
-        "Taux de conversion amélioré grâce à une approche pilotée par la donnée"
-      ],
-      priceRange: "À partir de 400€ / mois",
-      icon: <Megaphone size={32} strokeWidth={1.5} />,
-      large: true,
-    },
-    {
-      title: 'Design 3D',
-      description: 'Modélisation et design 3D pour donner vie à vos concepts et démarquer votre marque visuellement.',
-      details: "Apportez une vraie valeur ajoutée visuelle en remplaçant la photo classique par la 3D. Du prototypage produit manipulable à 360° aux vidéos immersives de très haute définition, nous modernisons votre communication digitale.",
-      useCases: ["Vente de mobilier", "Marques Premiums", "Industrie & Prototypage"],
-      results: [
-        "Taux d'engagement des visiteurs triplé sur votre site web",
-        "Esthétique haut de gamme instantanée, ancrant le visiteur"
-      ],
-      priceRange: "Dès 800€",
-      icon: <Cuboid size={32} strokeWidth={1.5} />,
-      large: true,
-    },
-    {
-      title: 'Gestion de Données',
-      description: 'Structuration, nettoyage et analyse de vos données pour vous aider à prendre des décisions éclairées.',
-      details: "Nous centralisons l'intégrité de vos informations éparpillées en abandonnant les tableurs fragmentés. Avec des bases centralisées et l'élaboration de tableaux de bord instantanés, reprenez le contrôle complet sur vos activités.",
-      useCases: ["Réseaux de franchises", "Chaînes logistiques", "Directions Financières"],
-      results: [
-        "Vision limpide et en temps réel de votre santé financière",
-        "Prise de décision opérationnelle sécurisée et rapide"
-      ],
-      priceRange: "Dès 900€",
+      priceRange: "Sur devis",
       icon: <Database size={32} strokeWidth={1.5} />,
       large: false,
+    },
+    {
+      title: 'Marketing digital & Design 3D',
+      description: 'Supports visuels, contenus et présence digitale pour rendre votre activité plus lisible et plus attractive.',
+      details: "Accompagnement sur la présence en ligne : messages, visuels, pages et contenus 3D lorsque le produit ou le lieu gagne à être montré autrement. L'objectif reste concret : être compris, trouvé, et contacté.",
+      useCases: ["Commerces locaux", "Lancement d'offre", "Mise en valeur produit"],
+      results: [
+        "Une image plus nette de votre activité en ligne",
+        "Des supports visuels utiles pour vendre et expliquer"
+      ],
+      priceRange: "Sur devis",
+      icon: <Megaphone size={32} strokeWidth={1.5} />,
+      large: true,
     },
   ];
 
@@ -229,15 +241,19 @@ function App() {
             animate="visible"
             variants={stagger}
           >
+            <motion.p className="hero-kicker" variants={fadeIn}>
+              Studio indépendant · Aix-en-Provence
+            </motion.p>
             <motion.h1 variants={fadeIn}>
-              L'Architecture <br /> de votre Efficacité
+              Automatisations IA <br /> et sites web sur mesure
             </motion.h1>
             <motion.p variants={fadeIn}>
-              Nous transformons la complexité technologique en solutions simples et élégantes.
-              Automations, IA, web et design au service de votre croissance.
+              Pour les restaurants, bars, commerces et TPE/PME du Pays d&apos;Aix.
+              Des workflows n8n concrets et des vitrines rapides, conçus pour votre quotidien.
             </motion.p>
             <motion.div className="hero-btns" variants={fadeIn}>
               <a href="#services" className="btn btn-primary btn-hover-effect">Découvrir nos solutions</a>
+              <a href="#realisations" className="btn btn-outline">Voir les réalisations</a>
             </motion.div>
           </motion.div>
         </div>
@@ -301,7 +317,7 @@ function App() {
             variants={fadeIn}
           >
             <h2>Notre Expertise</h2>
-            <p>Cliquez sur une carte pour explorer comment nous modernisons chaque aspect de votre entreprise.</p>
+            <p>Cliquez sur une carte pour voir comment Kollana accompagne les commerces et TPE/PME, de l&apos;automatisation au site web.</p>
           </motion.div>
 
           <motion.div
@@ -335,7 +351,7 @@ function App() {
             variants={fadeIn}
           >
             <h2 className="text-white">Notre Méthode</h2>
-            <p className="text-light">De la compréhension de vos enjeux au déploiement de la solution, nous vous accompagnons pas à pas.</p>
+            <p className="text-light">Un échange direct, un cadrage clair, puis une livraison que vous pouvez utiliser dès le premier jour.</p>
           </motion.div>
 
           <motion.div
@@ -346,10 +362,10 @@ function App() {
             variants={stagger}
           >
             {[
-              { step: '01', title: 'Audit & Conseil', desc: 'Analyse de vos processus actuels et identification des opportunités d\'optimisation.' },
-              { step: '02', title: 'Architecture & Design', desc: 'Conception de la solution technique et création des interfaces utilisateur.' },
-              { step: '03', title: 'Développement', desc: 'Création des automations, du site web ou de l\'intégration IA avec des technologies modernes.' },
-              { step: '04', title: 'Déploiement', desc: 'Mise en production sécurisée et formation de vos équipes à ces nouveaux outils.' }
+              { step: '01', title: 'Échange & cadrage', desc: 'Comprendre votre activité, vos outils actuels et le geste qui vous fait perdre du temps.' },
+              { step: '02', title: 'Conception', desc: 'Définir le workflow, le site ou l\'organisation de données, avec un parcours simple pour votre équipe.' },
+              { step: '03', title: 'Réalisation', desc: 'Construire l\'automatisation n8n, le site web ou les supports, avec des technologies actuelles.' },
+              { step: '04', title: 'Mise en service', desc: 'Mettre en ligne, vérifier avec vous, et vous montrer comment l\'outil s\'utilise au quotidien.' }
             ].map((item, i) => (
               <motion.div key={i} variants={fadeIn} className="workflow-card">
                 <div className="workflow-step">{item.step}</div>
@@ -372,7 +388,7 @@ function App() {
             variants={fadeIn}
           >
             <h2>Foire Aux Questions</h2>
-            <p>Tout ce que vous devez savoir avant de commencer à travailler avec nous.</p>
+            <p>Les réponses utiles avant de travailler avec Kollana, studio indépendant à Aix-en-Provence.</p>
           </motion.div>
 
           <div className="faq-grid">
@@ -407,8 +423,8 @@ function App() {
           </div>
         </div>
       </section>
-      {/* Impact & Case Study Section */}
-      <section className="section bg-dark text-white overflow-hidden" style={{ position: 'relative', background: '#0a0a0a' }}>
+      {/* Case Studies Section */}
+      <section id="realisations" className="section bg-dark text-white overflow-hidden" style={{ position: 'relative', background: '#0a0a0a' }}>
         <div className="container">
           <motion.div 
             className="section-title"
@@ -417,70 +433,47 @@ function App() {
             viewport={{ once: true }}
             variants={fadeIn}
           >
-            <h2 style={{ color: 'white' }}>Impact & Résultats</h2>
-            <p style={{ color: '#888' }}>Des chiffres concrets issus de nos dernières collaborations.</p>
+            <h2 style={{ color: 'white' }}>Réalisations</h2>
+            <p style={{ color: '#888' }}>Deux projets récents, menés pour des commerces du quotidien.</p>
           </motion.div>
 
-          <div className="impact-grid" style={{ marginBottom: '5rem' }}>
-            <motion.div 
-              className="impact-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <span className="impact-stat">+300h</span>
-              <span className="impact-label">Économisées / an</span>
-            </motion.div>
-            
-            <motion.div 
-              className="impact-card active"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              <span className="impact-stat">98%</span>
-              <span className="impact-label">Précision IA cible</span>
-            </motion.div>
-            
-            <motion.div 
-              className="impact-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
-              <span className="impact-stat">&lt; 15j</span>
-              <span className="impact-label">Temps de déploiement</span>
-            </motion.div>
+          <div className="case-study-list">
+            {caseStudies.map((study) => (
+              <motion.div 
+                key={study.badge}
+                className="case-study-spotlight glass-card"
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.1)' }}
+              >
+                <div className="case-content">
+                  <div className="case-badge">{study.badge}</div>
+                  <h3>{study.title}</h3>
+                  <p className="case-sector">{study.sector}</p>
+                  <div className="case-details">
+                    <div className="case-col">
+                      <strong>Situation</strong>
+                      <p>{study.situation}</p>
+                    </div>
+                    <div className="case-col">
+                      <strong>Solution Kollana</strong>
+                      <p>{study.solution}</p>
+                    </div>
+                    <div className="case-col result">
+                      <strong>Résultat</strong>
+                      <p>{study.result}</p>
+                    </div>
+                  </div>
+                  {study.url ? (
+                    <a className="case-link" href={study.url} target="_blank" rel="noreferrer">
+                      Voir le site <ExternalLink size={16} />
+                    </a>
+                  ) : null}
+                </div>
+              </motion.div>
+            ))}
           </div>
-
-          <motion.div 
-            className="case-study-spotlight glass-card"
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            style={{ background: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.1)' }}
-          >
-            <div className="case-content">
-              <div className="case-badge">Étude de Cas : Immobilier</div>
-              <h3>Automatisation de la Gestion Locative</h3>
-              <div className="case-details">
-                <div className="case-col">
-                  <strong>Situation</strong>
-                  <p>Traitement manuel de 200+ dossiers/mois, erreurs de saisie fréquentes et délais de réponse de 3 jours.</p>
-                </div>
-                <div className="case-col">
-                  <strong>Solution Kollana</strong>
-                  <p>Workflow n8n connecté au CRM, analyse IA des pièces justificatives et réponses automatiques personnalisées.</p>
-                </div>
-                <div className="case-col result">
-                  <strong>Résultat</strong>
-                  <p>Délai réduit à 2h, 0 erreur de dossier, gain de 25h/semaine pour l'équipe gestion.</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
@@ -495,16 +488,27 @@ function App() {
             viewport={{ once: true }}
             variants={fadeIn}
           >
-            <h2>Prêt à accélérer ?</h2>
-            <p style={{ marginBottom: "2rem" }}>
-              Parlez-nous de vos objectifs. Nous vous répondrons avec une proposition stratégique adaptée.
+            <h2>Parlons de votre projet</h2>
+            <p style={{ marginBottom: "1.25rem" }}>
+              Écrivez à Kollana. Vous recevrez une réponse directe, avec une proposition adaptée à votre activité.
             </p>
+
+            <div className="contact-email-row">
+              <a className="contact-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              <button type="button" className="copy-email-btn" onClick={copyEmail} aria-label="Copier l'adresse e-mail">
+                {emailCopied ? <Check size={16} /> : <Copy size={16} />}
+                {emailCopied ? 'Copié' : 'Copier'}
+              </button>
+            </div>
 
             <form className="contact-form" onSubmit={(e) => {
               e.preventDefault();
               const d = new FormData(e.target);
-              const body = `Nom: ${d.get('name')}%0AEmail: ${d.get('email')}%0ABesoin: ${d.get('service')}%0ABudget: ${d.get('budget')}%0A%0AMessage:%0A${d.get('message')}`;
-              window.location.href = `mailto:kollana.team@gmail.com?subject=Nouveau projet : ${d.get('service')}&body=${body}`;
+              const subject = encodeURIComponent(`Nouveau projet : ${d.get('service')}`);
+              const body = encodeURIComponent(
+                `Nom: ${d.get('name')}\nEmail: ${d.get('email')}\nBesoin: ${d.get('service')}\nBudget: ${d.get('budget')}\n\nMessage:\n${d.get('message')}`
+              );
+              window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
             }}>
               <div className="form-row">
                 <div className="form-group">
@@ -521,12 +525,10 @@ function App() {
                   <label htmlFor="service">Service concerné</label>
                   <select id="service" name="service" className="form-input" defaultValue="" required>
                     <option value="" disabled>Choisissez un service...</option>
-                    <option value="Automations Logicielles">Automations Logicielles</option>
-                    <option value="Développement Web">Développement Web</option>
-                    <option value="Intégration IA">Intégration IA</option>
-                    <option value="Marketing Digital">Marketing Digital</option>
-                    <option value="Design 3D">Design 3D</option>
-                    <option value="Gestion de Données">Gestion de Données</option>
+                    <option value="Automatisations IA & n8n">Automatisations IA & n8n</option>
+                    <option value="Développement de sites web">Développement de sites web</option>
+                    <option value="Organisation & gestion de données">Organisation & gestion de données</option>
+                    <option value="Marketing digital & Design 3D">Marketing digital & Design 3D</option>
                     <option value="Autre / Conseil global">Autre / Conseil global</option>
                   </select>
                 </div>
@@ -557,11 +559,28 @@ function App() {
                   style={{ minHeight: '120px', overflowY: 'hidden' }}
                 ></textarea>
               </div>
+              <p className="form-hint">L&apos;envoi ouvre votre messagerie, adressée à {CONTACT_EMAIL}.</p>
               <button type="submit" className="btn btn-primary btn-hover-effect btn-lg" style={{ marginTop: '0.5rem' }}>
                 Demander un devis
               </button>
             </form>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Mentions légales */}
+      <section id="mentions-legales" className="legal-section">
+        <div className="container">
+          <h2>Mentions légales</h2>
+          <p>
+            <strong>Kollana</strong> · Entrepreneur individuel <strong>Edouard Rivain</strong> · SIREN <strong>992 286 005</strong>
+          </p>
+          <p>
+            <a href="https://kollana.fr/">kollana.fr</a> · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · Aix-en-Provence, France
+          </p>
+          <p>
+            Directeur de la publication : Edouard Rivain. Les informations transmises via le formulaire servent uniquement à répondre à votre demande.
+          </p>
         </div>
       </section>
 
@@ -571,11 +590,15 @@ function App() {
           <div className="footer-content">
             <div className="footer-logo">Kollana<span className="logo-dot">.</span></div>
             <p className="footer-desc">
-              Agence Digitale experte en automations logicielles, conseil IA, développement et design web, fondée en France.
+              Studio indépendant à Aix-en-Provence : automatisations IA et n8n, sites web, organisation de données, marketing digital et design 3D.
+            </p>
+            <p className="footer-legal">
+              Kollana · Entrepreneur individuel Edouard Rivain · SIREN 992 286 005<br />
+              <a href="https://kollana.fr/">kollana.fr</a> · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · Aix-en-Provence
             </p>
           </div>
           <div className="footer-bottom">
-            &copy; {new Date().getFullYear()} Kollana. Tous droits réservés.
+            &copy; {new Date().getFullYear()} Kollana. Tous droits réservés. · <a href="#mentions-legales">Mentions légales</a>
           </div>
         </div>
       </footer>
