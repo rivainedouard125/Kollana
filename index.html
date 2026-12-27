@@ -4,50 +4,158 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kollana, studio indépendant à Aix-en-Provence. Automatisations IA et n8n, sites web sur mesure, organisation de données, marketing digital et design 3D pour les commerces, restaurants et TPE/PME du Pays d'Aix." />
-    <meta name="keywords" content="automatisation n8n Aix-en-Provence, IA pour TPE PME, site web Pays d'Aix, studio digital Aix-en-Provence, Kollana" />
+    <meta name="description" content="Kollana, studio indépendant à Aix-en-Provence. Automatisation IA et n8n, création de site web, solutions IA et organisation de données pour les commerces, restaurants et TPE/PME du Pays d'Aix." />
+    <meta name="keywords" content="automatisation IA Aix-en-Provence, création site web Aix-en-Provence, solutions IA, n8n, Pays d'Aix, Kollana" />
     <meta name="author" content="Edouard Rivain — Kollana" />
     <meta name="geo.region" content="FR-13" />
     <meta name="geo.placename" content="Aix-en-Provence" />
     <link rel="canonical" href="https://kollana.fr/" />
+    <link rel="alternate" type="text/plain" href="https://kollana.fr/llms.txt" title="LLMs.txt" />
 
     <!-- Open Graph / LinkedIn / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:url" content="https://kollana.fr/" />
-    <meta property="og:title" content="Kollana | Automatisations IA et sites web à Aix-en-Provence" />
-    <meta property="og:description" content="Automatisations IA et n8n, sites web rapides et organisation de données pour les restaurants, commerces et TPE/PME du Pays d'Aix." />
+    <meta property="og:title" content="Kollana | Automatisation IA et création site web à Aix-en-Provence" />
+    <meta property="og:description" content="Solutions IA, automatisations n8n et création de site web à Aix-en-Provence pour les restaurants, commerces et TPE/PME du Pays d'Aix." />
     <meta property="og:site_name" content="Kollana" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:url" content="https://kollana.fr/" />
-    <meta name="twitter:title" content="Kollana | Automatisations IA et sites web à Aix-en-Provence" />
-    <meta name="twitter:description" content="Studio indépendant à Aix-en-Provence : automatisations n8n, sites web sur mesure et outils simples pour les commerces locaux." />
+    <meta name="twitter:title" content="Kollana | Automatisation IA et création site web à Aix-en-Provence" />
+    <meta name="twitter:description" content="Studio indépendant à Aix-en-Provence : automatisation IA, n8n, création de site web et solutions IA pour les commerces du Pays d'Aix." />
 
-    <script type="application/ld+json">
+    <script type="application/ld+json" id="kollana-business-jsonld">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
+        "@type": ["ProfessionalService", "LocalBusiness"],
         "name": "Kollana",
         "url": "https://kollana.fr/",
         "email": "contact@kollana.fr",
-        "founder": "Edouard Rivain",
-        "areaServed": ["Aix-en-Provence", "Pays d'Aix", "France"],
+        "image": "https://kollana.fr/favicon.svg",
+        "founder": {
+          "@type": "Person",
+          "name": "Edouard Rivain"
+        },
+        "identifier": {
+          "@type": "PropertyValue",
+          "name": "SIREN",
+          "value": "992 286 005"
+        },
+        "taxID": "992286005",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Aix-en-Provence",
-          "addressRegion": "Provence-Alpes-Côte d'Azur",
+          "addressRegion": "Bouches-du-Rhône",
           "addressCountry": "FR"
         },
-        "description": "Studio indépendant : automatisations IA et n8n, sites web, organisation de données, marketing digital et design 3D."
+        "areaServed": [
+          { "@type": "City", "name": "Aix-en-Provence" },
+          { "@type": "City", "name": "Éguilles" },
+          { "@type": "AdministrativeArea", "name": "Pays d'Aix" },
+          { "@type": "AdministrativeArea", "name": "Bouches-du-Rhône" },
+          { "@type": "Country", "name": "France" }
+        ],
+        "description": "Studio indépendant à Aix-en-Provence : automatisation IA et n8n, création de site web, organisation de données, marketing digital et design 3D pour les commerces et TPE/PME du Pays d'Aix.",
+        "knowsAbout": [
+          "automatisation IA Aix-en-Provence",
+          "n8n",
+          "création site web Aix-en-Provence",
+          "solutions IA",
+          "organisation de données",
+          "marketing digital",
+          "design 3D"
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Automatisations IA & n8n",
+              "description": "Workflows n8n et solutions IA sur mesure pour automatiser les tâches répétitives."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Création de sites web",
+              "description": "Création de site web à Aix-en-Provence : vitrines rapides, modernes et adaptées au mobile."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Organisation & gestion de données",
+              "description": "Structuration des stocks, fichiers et suivis pour un usage quotidien plus clair."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Marketing digital & Design 3D",
+              "description": "Présence digitale, contenus et visuels 3D pour rendre une activité plus lisible."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json" id="kollana-faq-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Je n'ai pas de connaissances techniques, est-ce un frein ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non. Kollana est un studio indépendant : vous échangez directement avec la personne qui conçoit l'outil. L'objectif est de vous livrer quelque chose de simple à utiliser au quotidien, sans jargon."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quels sont les délais de livraison en général ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Une automatisation ciblée peut être mise en place en quelques jours. Un site vitrine prend en général deux à quatre semaines. Le planning est cadré dès le premier échange, selon votre activité."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Une TPE, un restaurant ou un commerce a-t-il vraiment besoin d'automatisations ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, dès que des tâches reviennent chaque jour : recopier un bon de livraison, mettre à jour un stock, relancer un client. L'idée est de retirer ces gestes répétitifs, pas d'ajouter un outil de plus."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Intervenez-vous seulement à Aix-en-Provence ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kollana est basé à Aix-en-Provence et accompagne les commerces du Pays d'Aix. Les projets peuvent aussi se faire à distance, partout en France, avec le même suivi direct."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Assurez-vous un suivi après la livraison ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Chaque livraison comprend une période de garantie de fonctionnement. Ensuite, un accompagnement reste possible si vous voulez faire évoluer le site, les données ou les automatisations."
+            }
+          }
+        ]
       }
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <title>Kollana | Automatisations IA et sites web à Aix-en-Provence</title>
+    <title>Kollana | Automatisation IA et création site web à Aix-en-Provence</title>
   </head>
   <body>
     <div id="root"></div>

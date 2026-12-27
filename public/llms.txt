@@ -1,0 +1,35 @@
+# Kollana
+
+> Studio indépendant à Aix-en-Provence / Pays d'Aix. Automatisation IA et n8n, création de site web, organisation de données, marketing digital et design 3D.
+
+- Site : https://kollana.fr/
+- Contact : contact@kollana.fr
+- Fondateur : Edouard Rivain, entrepreneur individuel
+- SIREN : 992 286 005
+- Zone : Aix-en-Provence, Éguilles, Pays d'Aix, Bouches-du-Rhône, France
+
+## Services
+
+- Automatisations IA & n8n
+- Développement / création de sites web
+- Organisation & gestion de données
+- Marketing digital & Design 3D
+
+## Réalisations
+
+### La Cantina — Restaurant & Bar
+Automatisation de l'inventaire par IA.
+Situation : suivi manuel des stocks chronophage à chaque livraison et après chaque service, avec risques d'erreurs de saisie dans Excel.
+Solution Kollana : workflow n8n + IA analysant une photo du bon de livraison pour mettre à jour automatiquement le fichier Excel d'inventaire, couplé à la caisse pour déduire en temps réel chaque commande vendue.
+Résultat : zéro saisie manuelle, un inventaire toujours à jour automatiquement après chaque livraison et chaque commande.
+
+### Pixie Phone — Atelier de réparation téléphones & informatique
+Création de site vitrine sur mesure.
+Situation : besoin d'un site web clair et professionnel pour présenter les services de réparation (téléphones, tablettes, ordinateurs, remplacement d'écrans) et attirer les clients locaux.
+Solution Kollana : conception et développement d'un site vitrine rapide, moderne et responsive mettant en avant les prestations de réparation et facilitant la prise de contact.
+Résultat : une vitrine en ligne professionnelle pour convertir les recherches locales en visites en boutique.
+Le lien public du site Pixie Phone sera ajouté lorsque le domaine sera reconnecté.
+
+## Contact
+
+Écrire à contact@kollana.fr pour un projet d'automatisation IA, de création de site web ou d'organisation de données.
